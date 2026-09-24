@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D'MIA Gourmet</title>
+<meta name="description" content="Boutique de regalos y experiencias gourmet. Tablas, desayunos sorpresa y regalos creados para celebrar a quienes más importan. El buen gusto se comparte.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#11100F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311100F'/%3E%3Cpath d='M32 52C32 38 30 28 18 16c-2 12 3 24 14 36z' fill='%23C9A05A'/%3E%3Cpath d='M32 52c0-12 3-22 14-32 1 11-3 23-14 32z' fill='%23B78A45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ========== SVG sprite (iconos lineales consistentes) ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M24 45C24 31 22 21 10 9c-2 12 3 24 14 36z" fill="currentColor"/><path d="M24 45c0-12 3-22 14-32 1 11-3 23-14 32z" fill="currentColor" opacity=".72"/></symbol>
+    <symbol id="i-cheese" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l10-6 16 4v14H3z"/><path d="M3 12l26 4"/><circle cx="10" cy="20" r="1.6"/><circle cx="19" cy="21" r="1.2"/><circle cx="24" cy="15.5" r=".9"/></symbol>
+    <symbol id="i-tulip" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6c0 6 2 9 6 11 4-2 6-5 6-11l-4 3-2-4-2 4z"/><path d="M16 17v11"/><path d="M16 24c-3 0-5-1-6-3M16 22c3 0 5-1 6-3"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h17v7a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6z"/><path d="M22 14h2a3 3 0 0 1 0 6h-2"/><path d="M10 4c-1 2 1 3 0 5M15 4c-1 2 1 3 0 5"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="24" height="16" rx="1.5"/><path d="M3 8h26v4H3zM16 8v20"/><path d="M16 8c-2-4-8-4-7 0M16 8c2-4 8-4 7 0"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h16v14H3zM19 12h6l4 5v5h-10"/><circle cx="9" cy="23" r="2.4"/><circle cx="24" cy="23" r="2.4"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="24" height="16" rx="2"/><path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3M4 17h24"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27C7 20 4 15 4 11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-3 9-12 16z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="22" rx="2"/><path d="M4 13h24M10 3v6M22 3v6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.03l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8zm-3.1 4.1c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.15s.92 2.5 1.05 2.67c.13.17 1.8 2.86 4.45 3.9 2.2.87 2.65.7 3.13.65.48-.04 1.55-.63 1.77-1.24.22-.6.22-1.13.15-1.24-.06-.1-.24-.17-.5-.3-.27-.13-1.55-.77-1.79-.86-.24-.09-.42-.13-.6.13-.17.26-.68.86-.83 1.03-.15.18-.3.2-.57.07-.26-.13-1.1-.4-2.1-1.3-.77-.7-1.3-1.55-1.45-1.8-.15-.27-.02-.4.11-.53.12-.12.27-.3.4-.46.13-.15.17-.26.26-.44.09-.17.04-.33-.02-.46-.07-.13-.6-1.42-.82-1.95-.2-.5-.42-.44-.6-.45h-.5z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ========== Barra superior ========== -->
+<div class="topbar">
+  <p>Personalizamos cada detalle <span class="dot" aria-hidden="true"></span> Pedidos por WhatsApp <span class="dot dot-2" aria-hidden="true"></span> <span class="topbar-soft">Pide con anticipación para tu fecha especial</span></p>
+</div>
+
+<!-- ========== Header ========== -->
+<header class="site-header" id="top">
+  <div class="container header-row">
+    <a class="brand" href="#inicio" aria-label="D'MIA Gourmet, inicio">
+      <svg class="brand-leaf" aria-hidden="true"><use href="#i-leaf"/></svg>
+      <span class="brand-text"><span class="brand-name">D’MIA</span><span class="brand-sub">GOURMET</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Principal">
+      <ul>
+        <li><a href="#coleccion" data-filter="tablas">Tablas</a></li>
+        <li><a href="#coleccion" data-filter="desayunos">Desayunos</a></li>
+        <li><a href="#coleccion" data-filter="regalos">Regalos</a></li>
+        <li><a href="#ocasiones">Ocasiones</a></li>
+        <li><a href="#empresas">Empresas</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-gold btn-sm hide-sm" href="#arma">Arma tu D’MIA</a>
+      <a class="icon-btn" data-wa="hello" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>
+      </a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <div class="mobile-menu-inner">
+    <button class="icon-btn mm-close" id="menuClose" aria-label="Cerrar menú"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <p class="eyebrow eyebrow-light">Tablas · Desayunos · Regalos</p>
+    <ul>
+      <li><a href="#coleccion" data-filter="tablas">Tablas gourmet</a></li>
+      <li><a href="#coleccion" data-filter="desayunos">Desayunos sorpresa</a></li>
+      <li><a href="#coleccion" data-filter="regalos">Regalos</a></li>
+      <li><a href="#ocasiones">Por ocasión</a></li>
+      <li><a href="#arma">Arma tu D’MIA</a></li>
+      <li><a href="#empresas">Regalos corporativos</a></li>
+    </ul>
+    <a class="btn btn-gold btn-block" data-wa="hello" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+  </div>
+</div>
+
+<main id="contenido">
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Boutique de regalos y experiencias gourmet</p>
+      <h1>Regala momentos con <em>buen&nbsp;gusto.</em></h1>
+      <p class="lead">Tablas gourmet, desayunos sorpresa y regalos creados para celebrar a quienes más importan.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#ocasiones">Encuentra el regalo perfecto <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#arma">Arma tu D’MIA</a>
+      </div>
+      <ul class="hero-proof" aria-label="Lo que nos define">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Personalizado con tu mensaje</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Presentación de boutique</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Pedido directo por WhatsApp</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="false">
+      <div class="arch arch-main" data-parallax="0.04">
+        <img src="assets/hero.jpg" alt="Caja de regalo D'MIA con croissant, jugo natural, mermelada, ramo de flores y tarjeta “Hoy es un gran día”" width="906" height="900" fetchpriority="high">
+      </div>
+      <div class="arch arch-side" data-parallax="-0.06">
+        <img src="assets/tabla.jpg" alt="Tabla gourmet de quesos, carnes frías, uvas, fresas y miel sobre madera" width="990" height="667" loading="eager">
+      </div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <text><textPath href="#circ" textLength="272" lengthAdjust="spacing">EL BUEN GUSTO SE COMPARTE ·</textPath></text>
+        </svg>
+        <svg class="seal-leaf"><use href="#i-leaf"/></svg>
+      </div>
+      <figure class="note-card">
+        <p>Gracias por ser parte de esta historia</p>
+        <svg aria-hidden="true"><use href="#i-leaf"/></svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Marquee ========== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Tablas</span><i></i><span>Desayunos</span><i></i><span>Regalos</span><i></i><span>Flores</span><i></i><span>Experiencias</span><i></i>
+    <span>Tablas</span><i></i><span>Desayunos</span><i></i><span>Regalos</span><i></i><span>Flores</span><i></i><span>Experiencias</span><i></i>
+    <span>Tablas</span><i></i><span>Desayunos</span><i></i><span>Regalos</span><i></i><span>Flores</span><i></i><span>Experiencias</span><i></i>
+    <span>Tablas</span><i></i><span>Desayunos</span><i></i><span>Regalos</span><i></i><span>Flores</span><i></i><span>Experiencias</span><i></i>
+  </div>
+</div>
+
+<!-- ========== Promesa ========== -->
+<section class="promise">
+  <div class="container">
+    <ul class="promise-list">
+      <li><svg aria-hidden="true"><use href="#i-cheese"/></svg><strong>Sabores extraordinarios</strong><span>Ingredientes seleccionados, presentados con calma.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-tulip"/></svg><strong>Detalles únicos</strong><span>Flores, tarjetas y complementos elegidos para esa persona.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-cup"/></svg><strong>Momentos inolvidables</strong><span>Un regalo que se disfruta, se comparte y se recuerda.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-gift"/></svg><strong>Regalos con sentido</strong><span>Cada caja dice lo que tú quieres decir.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== Categorías ========== -->
+<section class="section" id="categorias">
+  <div class="container">
+    <header class="section-head center">
+      <p class="eyebrow">Tres formas de regalar</p>
+      <h2>¿Qué quieres regalar hoy?</h2>
+    </header>
+
+    <div class="cat-grid">
+      <a class="cat" href="#coleccion" data-filter="tablas">
+        <div class="arch"><img src="assets/tabla-oscura.jpg" alt="Tabla gourmet con quesos, jamón, uvas y nueces" width="526" height="640" loading="lazy"></div>
+        <div class="cat-body">
+          <h3>Tablas gourmet</h3>
+          <p>Sabores para compartir.</p>
+          <span class="link-arrow">Ver tablas <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="cat cat-mid" href="#coleccion" data-filter="desayunos">
+        <div class="arch"><img src="assets/desayuno-tarjeta.jpg" alt="Desayuno sorpresa en caja con croissant y tarjeta “Pequeños detalles, grandes momentos”" width="534" height="660" loading="lazy"></div>
+        <div class="cat-body">
+          <h3>Desayunos sorpresa</h3>
+          <p>La mejor manera de empezar un gran día.</p>
+          <span class="link-arrow">Ver desayunos <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="cat" href="#coleccion" data-filter="regalos">
+        <div class="arch"><img src="assets/flores-kraft.jpg" alt="Ramo de rosas y eucalipto en papel kraft con etiqueta D'MIA" width="532" height="640" loading="lazy"></div>
+        <div class="cat-body">
+          <h3>Regalos</h3>
+          <p>Detalles que dicen mucho.</p>
+          <span class="link-arrow">Ver regalos <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Ocasiones + Colección ========== -->
+<section class="section section-alt" id="ocasiones">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Empieza por el motivo</p>
+      <h2>Muchas personas no saben <em>qué</em> regalar,<br class="hide-sm"> pero sí <em>por qué</em>.</h2>
+      <p class="section-sub">Elige la ocasión y te mostramos lo que mejor la acompaña.</p>
+    </header>
+
+    <div class="occasions" role="group" aria-label="Filtrar por ocasión" id="occChips">
+      <button type="button" class="chip is-on" data-occ="todas" aria-pressed="true">Todas</button>
+      <button type="button" class="chip" data-occ="cumpleanos" aria-pressed="false">Cumpleaños</button>
+      <button type="button" class="chip" data-occ="aniversarios" aria-pressed="false">Aniversarios</button>
+      <button type="button" class="chip" data-occ="gracias" aria-pressed="false">Gracias</button>
+      <button type="button" class="chip" data-occ="teqiero" aria-pressed="false">Te quiero</button>
+      <button type="button" class="chip" data-occ="felicitaciones" aria-pressed="false">Felicitaciones</button>
+      <button type="button" class="chip" data-occ="empresas" aria-pressed="false">Corporativos</button>
+    </div>
+
+    <p class="occ-quote" id="occQuote" aria-live="polite">Convierte una fecha especial en un recuerdo.</p>
+  </div>
+</section>
+
+<section class="section catalog" id="coleccion">
+  <div class="container">
+    <div class="catalog-bar">
+      <div class="tabs" role="tablist" aria-label="Categorías" id="catTabs">
+        <button role="tab" class="tab is-on" data-cat="todo" aria-selected="true">Todo</button>
+        <button role="tab" class="tab" data-cat="tablas" aria-selected="false">Tablas</button>
+        <button role="tab" class="tab" data-cat="desayunos" aria-selected="false">Desayunos</button>
+        <button role="tab" class="tab" data-cat="regalos" aria-selected="false">Regalos</button>
+      </div>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="catalog-note">Precios y disponibilidad se confirman por WhatsApp según tu fecha y zona de entrega.</p>
+  </div>
+</section>
+
+<!-- ========== Arma tu D'MIA ========== -->
+<section class="section builder-sec" id="arma">
+  <div class="container">
+    <header class="section-head center">
+      <p class="eyebrow">Personalización</p>
+      <h2>Arma tu <em>D’MIA</em></h2>
+      <p class="section-sub">Elige tu regalo · Personalízalo · Nosotros hacemos el resto.</p>
+    </header>
+
+    <div class="builder">
+      <form class="builder-form" id="builder" novalidate>
+
+        <fieldset class="step">
+          <legend><span class="step-n">1</span> Elige tu base</legend>
+          <div class="bases">
+            <label class="base"><input type="radio" name="base" value="Tabla gourmet" checked><span class="base-in"><svg aria-hidden="true"><use href="#i-cheese"/></svg><b>Tabla gourmet</b><small>Quesos, carnes frías, frutas y miel</small></span></label>
+            <label class="base"><input type="radio" name="base" value="Desayuno sorpresa"><span class="base-in"><svg aria-hidden="true"><use href="#i-cup"/></svg><b>Desayuno sorpresa</b><small>Croissant, jugo, mermelada y más</small></span></label>
+            <label class="base"><input type="radio" name="base" value="Caja de regalo"><span class="base-in"><svg aria-hidden="true"><use href="#i-gift"/></svg><b>Caja de regalo</b><small>Caja negra con listón y detalles</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="step-n">2</span> Hazlo todavía más especial</legend>
+          <div class="extras">
+            <label class="extra"><input type="checkbox" name="extra" value="Flores"><span>Flores</span></label>
+            <label class="extra"><input type="checkbox" name="extra" value="Tarjeta escrita"><span>Tarjeta escrita</span></label>
+            <label class="extra"><input type="checkbox" name="extra" value="Chocolates"><span>Chocolates</span></label>
+            <label class="extra"><input type="checkbox" name="extra" value="Bebida"><span>Bebida</span></label>
+            <label class="extra"><input type="checkbox" name="extra" value="Fotografía impresa"><span>Fotografía impresa</span></label>
+            <label class="extra"><input type="checkbox" name="extra" value="Empaque con logotipo"><span>Empaque con logotipo</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="step-n">3</span> Tu mensaje</legend>
+          <label class="field">
+            <span class="field-label">Lo escribimos a mano en la tarjeta</span>
+            <textarea id="msg" name="msg" rows="3" maxlength="120" placeholder="Hoy es un gran día porque existes."></textarea>
+            <span class="field-hint"><span id="msgCount">0</span>/120</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="step-n">4</span> Fecha y entrega</legend>
+          <div class="row">
+            <label class="field">
+              <span class="field-label">Fecha de entrega</span>
+              <input type="date" id="date" name="date">
+            </label>
+            <label class="field">
+              <span class="field-label">Zona o colonia</span>
+              <input type="text" id="zone" name="zone" placeholder="Ej. Providencia" autocomplete="off">
+            </label>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="summary" aria-label="Resumen de tu regalo">
+        <div class="card-preview" aria-hidden="true">
+          <p id="cardMsg">Hoy es un gran día porque existes.</p>
+          <svg><use href="#i-leaf"/></svg>
+        </div>
+        <h3>Tu D’MIA</h3>
+        <dl class="sum-list">
+          <div><dt>Base</dt><dd id="sBase">Tabla gourmet</dd></div>
+          <div><dt>Detalles</dt><dd id="sExtras">Ninguno todavía</dd></div>
+          <div><dt>Entrega</dt><dd id="sWhen">Por confirmar</dd></div>
+        </dl>
+        <a class="btn btn-gold btn-block" id="sendBuilder" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp
+        </a>
+        <p class="sum-note">Te respondemos con disponibilidad, precio y costo de envío. Sin compromiso.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Proceso ========== -->
+<section class="section" id="proceso">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">La experiencia</p>
+      <h2>Así preparamos un regalo <em>D’MIA</em></h2>
+    </header>
+    <ol class="process">
+      <li><div class="p-img"><img src="assets/tabla.jpg" alt="" loading="lazy" width="990" height="667"></div><h3>Seleccionamos</h3><p>Ingredientes frescos, elegidos uno por uno.</p></li>
+      <li><div class="p-img"><img src="assets/caja-desayuno.jpg" alt="" loading="lazy" width="981" height="592"></div><h3>Armamos</h3><p>Cada pieza con aire, color y equilibrio.</p></li>
+      <li><div class="p-img"><img src="assets/tarjeta-gracias.jpg" alt="" loading="lazy" width="392" height="486"></div><h3>Escribimos</h3><p>Tu mensaje, en una tarjeta que se guarda.</p></li>
+      <li><div class="p-img"><img src="assets/caja-negra.jpg" alt="" loading="lazy" width="619" height="348"></div><h3>Entregamos</h3><p>Listón, papel seda y el sello D’MIA.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== Marca / packaging ========== -->
+<section class="band" id="marca">
+  <div class="container band-grid">
+    <div class="band-seal">
+      <img src="assets/logo-sello.jpg" alt="Logotipo D'MIA Gourmet dorado sobre fondo negro: El buen gusto se comparte" width="1003" height="1003" loading="lazy">
+    </div>
+    <div class="band-copy">
+      <p class="eyebrow eyebrow-light">Nuestra idea</p>
+      <h2>No vendemos cajas con comida.<br><span class="script">Vendemos la emoción de recibirlas.</span></h2>
+      <ul class="pack-list">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Caja negra mate o marfil con el logo en dorado</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Listón negro, beige o dorado y papel seda</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sticker con el isotipo de hojas</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tu tarjeta y la nuestra: <em>“Este momento fue preparado especialmente para ti.”</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Empresas ========== -->
+<section class="section" id="empresas">
+  <div class="container corp">
+    <div class="corp-copy">
+      <p class="eyebrow">Regalos corporativos</p>
+      <h2>Regalos corporativos que <em>sí se disfrutan.</em></h2>
+      <p class="section-sub">Para clientes, proveedores, colaboradores, aniversarios empresariales, Navidad y bienvenida a nuevos equipos. Con tu logotipo, tarjeta institucional y empaque especial.</p>
+      <ul class="corp-tags">
+        <li>Clientes</li><li>Proveedores</li><li>Colaboradores</li><li>Navidad</li><li>Bienvenida</li><li>Eventos</li>
+      </ul>
+    </div>
+    <form class="corp-form" id="corpForm" novalidate>
+      <h3>Cotiza tu proyecto</h3>
+      <label class="field"><span class="field-label">Empresa</span><input type="text" id="cCompany" placeholder="Nombre de tu empresa" autocomplete="organization"></label>
+      <div class="row">
+        <label class="field"><span class="field-label">Cantidad aproximada</span><input type="number" id="cQty" min="1" inputmode="numeric" placeholder="25"></label>
+        <label class="field"><span class="field-label">Fecha requerida</span><input type="date" id="cDate"></label>
+      </div>
+      <label class="field"><span class="field-label">Ocasión</span>
+        <select id="cOcc">
+          <option>Regalo a clientes</option><option>Regalo a proveedores</option><option>Colaboradores</option><option>Navidad</option><option>Aniversario empresarial</option><option>Otra</option>
+        </select>
+      </label>
+      <button class="btn btn-gold btn-block" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg> Solicitar cotización</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========== Opiniones ========== -->
+<section class="section section-alt" id="opiniones">
+  <div class="container">
+    <header class="section-head center">
+      <p class="eyebrow">Reacciones</p>
+      <h2>Lo que se dice cuando <em>llega la caja</em></h2>
+    </header>
+    <div class="reviews">
+      <figure class="review"><div class="stars" aria-label="5 de 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Hasta la tarjeta se sentía especial. Mi mamá no dejó de sonreír.</blockquote><figcaption>Cliente · Cumpleaños <span class="tag-ex">texto de ejemplo</span></figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="5 de 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Quedamos increíble con nuestros clientes. Se nota el cuidado en cada detalle.</blockquote><figcaption>Empresa · Regalo corporativo <span class="tag-ex">texto de ejemplo</span></figcaption></figure>
+      <figure class="review"><div class="stars" aria-label="5 de 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>Fue el mejor aniversario. Todo llegó a tiempo y se veía tal cual las fotos.</blockquote><figcaption>Cliente · Aniversario <span class="tag-ex">texto de ejemplo</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="section" id="faq">
+  <div class="container faq-wrap">
+    <header class="section-head">
+      <p class="eyebrow">Antes de pedir</p>
+      <h2>Preguntas frecuentes</h2>
+      <p class="section-sub">¿Otra duda? Escríbenos por WhatsApp y te respondemos.</p>
+    </header>
+    <div class="faq">
+      <details><summary>¿Con cuánta anticipación debo pedir?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Te confirmamos disponibilidad para tu fecha por WhatsApp. Para fechas muy solicitadas —como Día de las Madres o Navidad— te recomendamos pedir con más tiempo.</p></details>
+      <details><summary>¿Puedo personalizar el mensaje y los detalles?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Sí. Puedes sumar flores, tarjeta escrita, chocolates, bebida y fotografía. En “Arma tu D’MIA” ves cómo queda antes de pedir.</p></details>
+      <details><summary>¿Hacen entregas a domicilio?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Sí. Indícanos tu zona y fecha y te confirmamos horario y costo de envío antes de que decidas.</p></details>
+      <details><summary>¿Cómo se realiza el pago?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Al confirmar tu pedido por WhatsApp te compartimos las opciones de pago disponibles.</p></details>
+      <details><summary>¿Hacen regalos para empresas?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Sí, con logotipo de tu empresa, tarjeta institucional y empaque especial. Usa el formulario de “Cotiza tu proyecto”.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Instagram ========== -->
+<section class="insta" aria-label="Instagram">
+  <div class="container insta-head">
+    <p class="eyebrow">Síguenos</p>
+    <a class="insta-handle" href="#" aria-label="Instagram de D'MIA Gourmet"><svg aria-hidden="true"><use href="#i-ig"/></svg> @dmia.gourmet</a>
+  </div>
+  <div class="insta-row">
+    <img src="assets/flores-bouquet.jpg" alt="" loading="lazy" width="576" height="615">
+    <img src="assets/pd-morning-breakfast-croissant.jpg" alt="" loading="lazy" width="1400" height="933">
+    <img src="assets/tabla-oscura.jpg" alt="" loading="lazy" width="526" height="640">
+    <img src="assets/desayuno-tarjeta.jpg" alt="" loading="lazy" width="534" height="660">
+    <img src="assets/pd-cheese-and-charcuterie-board-pasadena-ca.jpg" alt="" loading="lazy" width="742" height="1400">
+    <img src="assets/caja-negra.jpg" alt="" loading="lazy" width="619" height="348">
+  </div>
+</section>
+
+</main>
+
+<!-- ========== Footer ========== -->
+<footer class="site-footer" id="contacto">
+  <div class="container footer-grid">
+    <div class="f-brand">
+      <a class="brand brand-light" href="#inicio" aria-label="D'MIA Gourmet, inicio">
+        <svg class="brand-leaf" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <span class="brand-text"><span class="brand-name">D’MIA</span><span class="brand-sub">GOURMET</span></span>
+      </a>
+      <p class="f-slogan">El buen gusto se comparte.</p>
+      <p class="f-desc">Boutique de regalos y experiencias gourmet.</p>
+    </div>
+    <nav aria-label="Tienda">
+      <h4>Regalar</h4>
+      <ul>
+        <li><a href="#coleccion" data-filter="tablas">Tablas gourmet</a></li>
+        <li><a href="#coleccion" data-filter="desayunos">Desayunos sorpresa</a></li>
+        <li><a href="#coleccion" data-filter="regalos">Regalos</a></li>
+        <li><a href="#arma">Arma tu D’MIA</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Marca">
+      <h4>D’MIA</h4>
+      <ul>
+        <li><a href="#proceso">La experiencia</a></li>
+        <li><a href="#empresas">Empresas</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h4>Pedidos</h4>
+      <p class="f-contact"><a data-wa="hello" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a></p>
+      <p class="f-contact"><a href="#"><svg aria-hidden="true"><use href="#i-ig"/></svg> @dmia.gourmet</a></p>
+      <p class="f-contact muted"><svg aria-hidden="true"><use href="#i-pin"/></svg> Ciudad y zonas de entrega por definir</p>
+    </div>
+  </div>
+  <div class="container f-legal">
+    <p>© <span id="year">2026</span> D’MIA GOURMET. Vista previa de diseño.</p>
+    <p class="credits">Imágenes: piezas conceptuales de la guía de marca D’MIA y fotografías de dominio público (CC0) de Wikimedia Commons — Whitney Wright, Daderot, Pixel.la, Antonio Borrillo. Se sustituirán por fotografía real del producto.</p>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a class="wa-fab" data-wa="hello" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg>
+  <span>Hola, quiero regalar una experiencia D’MIA</span>
+</a>
+
+<!-- Detalle de producto -->
+<dialog class="pdp" id="pdp" aria-labelledby="pdpTitle">
+  <form method="dialog"><button class="icon-btn pdp-close" aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></form>
+  <div class="pdp-grid">
+    <div class="pdp-img"><img id="pdpImg" src="" alt=""></div>
+    <div class="pdp-body">
+      <p class="eyebrow" id="pdpCat"></p>
+      <h3 id="pdpTitle"></h3>
+      <p class="pdp-desc" id="pdpDesc"></p>
+      <h4>Incluye</h4>
+      <ul class="pdp-inc" id="pdpInc"></ul>
+      <h4 id="sizeLbl">Tamaño</h4>
+      <div class="sizes" id="pdpSizes" role="radiogroup" aria-labelledby="sizeLbl"></div>
+      <div class="row">
+        <label class="field"><span class="field-label">Fecha de entrega</span><input type="date" id="pdpDate"></label>
+        <label class="field"><span class="field-label">Mensaje para la tarjeta</span><input type="text" id="pdpMsg" maxlength="120" placeholder="Opcional"></label>
+      </div>
+      <a class="btn btn-gold btn-block" id="pdpWa" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
+      <button class="btn btn-ghost btn-block" id="pdpCustom" type="button">Personalizar en “Arma tu D’MIA”</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="main.js"></script>
+</body>
+</html>
