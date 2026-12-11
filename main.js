@@ -3,84 +3,45 @@
   'use strict';
 
   /* ---------- Configuración ---------- */
-  // Número de WhatsApp en formato internacional, sin "+" ni espacios. Ej: "5215512345678".
-  // Vacío = WhatsApp abre el selector de contacto con el mensaje ya escrito.
-  const WA_NUMBER = '';
-  const HELLO = 'Hola, quiero regalar una experiencia D’MIA ✨';
+  // WhatsApp de D'MIA en formato internacional, sin "+" ni espacios.
+  const WA_NUMBER = '523320339460';
+  const HELLO = 'Hola, quiero hacer un pedido navideño D’MIA 🎄';
 
   const waUrl = (text) =>
     `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
-  /* ---------- Datos de ejemplo (sustituir por el catálogo real) ---------- */
-  const OCC = {
-    todas:          'Convierte una fecha especial en un recuerdo.',
-    cumpleanos:     'Convierte una fecha especial en un recuerdo.',
-    aniversarios:   'Para celebrar el tiempo que se comparte.',
-    gracias:        'Detalles que dicen mucho sin decir una palabra.',
-    teqiero:        'Hay muchas formas de decir “te quiero”.',
-    felicitaciones: 'Para celebrar, agradecer o simplemente sorprender.',
-    empresas:       'Regalos corporativos que sí se disfrutan.'
-  };
-  const CAT_LABEL = { tablas: 'Tabla gourmet', desayunos: 'Desayuno sorpresa', regalos: 'Regalo' };
-  const BASE_OF = { tablas: 'Tabla gourmet', desayunos: 'Desayuno sorpresa', regalos: 'Caja de regalo' };
+  /* ---------- Catálogo real (Navidad 2026) ---------- */
+  const CAT_LABEL = { canastas: 'Canasta', cajas: 'Caja de regalo' };
+  const IVA = 0.16;
+  const money = (n) => '$' + Math.round(n).toLocaleString('es-MX');
 
   const PRODUCTS = [
-    { id: 'clasica', cat: 'tablas', name: 'Tabla D’MIA Clásica', img: 'tabla.jpg',
-      desc: 'Quesos, carnes frías, uvas, fresas y miel sobre madera. La tabla para brindar sin prisa.',
-      inc: ['Selección de quesos', 'Carnes frías', 'Fruta fresca y frutos secos', 'Miel y panes artesanales'],
-      sizes: ['Para 2', 'Para 4', 'Para 8'], occ: ['cumpleanos', 'aniversarios', 'felicitaciones', 'gracias'], badge: 'Favorita' },
-    { id: 'reserva', cat: 'tablas', name: 'Tabla Gran Reserva', img: 'tabla-oscura.jpg',
-      desc: 'Más queso, más carácter. Jamón curado, nueces y frutos rojos para una mesa que impresiona.',
-      inc: ['Quesos madurados', 'Jamón curado', 'Nueces y frutos rojos', 'Grissini y panes crujientes'],
-      sizes: ['Para 4', 'Para 8', 'Para 12'], occ: ['cumpleanos', 'felicitaciones', 'empresas'] },
-    { id: 'charcuteria', cat: 'tablas', name: 'Tabla Charcutería', img: 'pd-charcuterie-board-massachusetts.jpg', pd: true,
-      desc: 'Carnes curadas, pan crujiente y encurtidos, servidos sobre pizarra. Sabor con carácter.',
-      inc: ['Carnes curadas', 'Pan artesanal', 'Encurtidos y untables', 'Hojas verdes'],
-      sizes: ['Para 2', 'Para 4'], occ: ['cumpleanos', 'empresas', 'felicitaciones'] },
-    { id: 'dulce', cat: 'tablas', name: 'Tabla Dulce y Fresca', img: 'pd-fresh-cheese-board.jpg', pd: true,
-      desc: 'Fresas, galletas, quesos suaves y flores comestibles. Ligera, colorida y para compartir.',
-      inc: ['Fresas y frutas de temporada', 'Galletas artesanales', 'Quesos suaves', 'Flores comestibles'],
-      sizes: ['Para 2', 'Para 4'], occ: ['teqiero', 'aniversarios', 'cumpleanos'], badge: 'Nueva' },
-    { id: 'marmol', cat: 'tablas', name: 'Tabla para Brindar', img: 'pd-cheese-and-charcuterie-board-pasadena-ca.jpg', pd: true,
-      desc: 'Una tabla larga y elegante, pensada para dos. Queso, embutidos, uvas y pan tostado.',
-      inc: ['Quesos y embutidos', 'Uvas y almendras', 'Pan tostado'],
-      sizes: ['Para 2'], occ: ['aniversarios', 'teqiero'] },
-
-    { id: 'gran-dia', cat: 'desayunos', name: 'Hoy es un gran día', img: 'caja-desayuno.jpg',
-      desc: 'Croissant recién horneado, jugo natural, mermelada y fruta, con una tarjeta escrita para ti.',
-      inc: ['Croissant artesanal', 'Jugo natural', 'Mermelada y granola', 'Fruta fresca', 'Tarjeta personalizada'],
-      sizes: ['Individual', 'Para 2'], occ: ['cumpleanos', 'teqiero', 'gracias', 'felicitaciones'], badge: 'Favorito' },
-    { id: 'pequenos', cat: 'desayunos', name: 'Pequeños detalles, grandes momentos', img: 'desayuno-tarjeta.jpg',
-      desc: 'Un desayuno en caja con moño, fruta y frutos secos. Para empezar el día diciendo lo que sientes.',
-      inc: ['Croissant y pan dulce', 'Jugo natural', 'Fruta y frutos secos', 'Tarjeta con tu mensaje'],
-      sizes: ['Individual', 'Para 2'], occ: ['aniversarios', 'teqiero', 'gracias'] },
-    { id: 'croissants', cat: 'desayunos', name: 'Croissants para Empezar', img: 'pd-morning-breakfast-croissant.jpg', pd: true,
-      desc: 'Un desayuno sencillo y cálido: croissants dorados y un café para disfrutar con calma.',
-      inc: ['Croissants artesanales', 'Café o té', 'Mermelada de la casa'],
-      sizes: ['Individual', 'Para 2'], occ: ['gracias', 'cumpleanos'] },
-
-    { id: 'ramo', cat: 'regalos', name: 'Ramo con Detalle', img: 'flores-kraft.jpg',
-      desc: 'Rosas, lisianthus y eucalipto envueltos en papel kraft, con etiqueta D’MIA y tarjeta.',
-      inc: ['Ramo de flores de temporada', 'Envoltura en papel kraft', 'Etiqueta y tarjeta D’MIA'],
-      sizes: ['Mediano', 'Grande'], occ: ['teqiero', 'aniversarios', 'cumpleanos'], badge: 'Favorito' },
-    { id: 'caja-negra', cat: 'regalos', name: 'Caja Negra D’MIA', img: 'caja-negra.jpg',
-      desc: 'Caja negra mate con listón, lista para regalar. Se llena con lo que tú elijas.',
-      inc: ['Caja negra mate con logo dorado', 'Listón y papel seda', 'Tarjeta institucional D’MIA'],
-      sizes: ['Estándar', 'Premium'], occ: ['empresas', 'felicitaciones', 'gracias'] },
-    { id: 'gracias', cat: 'regalos', name: 'Gracias por Ser Parte', img: 'tarjeta-gracias.jpg',
-      desc: 'Un detalle pequeño con una tarjeta escrita a tu manera. Para agradecer como se merece.',
-      inc: ['Detalle gourmet', 'Tarjeta escrita a mano', 'Empaque D’MIA'],
-      sizes: ['Estándar'], occ: ['gracias', 'empresas'] },
-    { id: 'brindis', cat: 'regalos', name: 'Brindis', img: 'pd-champagne-glasses-1.jpg', pd: true,
-      desc: 'Para celebrar: bebida, copas y un detalle dulce. Porque hay noticias que merecen un brindis.',
-      inc: ['Bebida para brindar', 'Detalle dulce', 'Tarjeta personalizada'],
-      sizes: ['Para 2'], occ: ['felicitaciones', 'aniversarios'] }
+    { id: 'pino', cat: 'canastas', name: 'Canasta pino navideño', price: 1180, img: 'canasta-pino.jpg',
+      kind: 'Canasta de mimbre',
+      desc: 'Canasta de mimbre con vino, queso, jamón serrano y ostiones ahumados, con moño y piña natural.',
+      inc: ['Vino Riunite 187 ml', 'Queso untable Gallo Azul', 'Ostiones ahumados', 'Jamón serrano', 'Aceitunas', 'Moño y piña natural decorativa'] },
+    { id: 'vino-charcuteria', cat: 'canastas', name: 'Canasta vino y charcutería', price: 1200, img: 'canasta-vino-charcuteria.jpg',
+      kind: 'Canasta de mimbre',
+      desc: 'Una botella de vino tinto con jamón serrano, chorizo pamplona, queso y ostiones, en canasta de mimbre.',
+      inc: ['Vino tinto 750 ml', 'Jamón serrano y chorizo pamplona', 'Aceitunas', 'Ostiones ahumados', 'Queso untable Gallo Azul', 'Moño decorativo'] },
+    { id: 'con-vino', cat: 'canastas', name: 'Canasta con vino', price: 1480, img: 'canasta-con-vino.jpg',
+      kind: 'Canasta de mimbre con flores',
+      desc: 'Canasta de mimbre con flores, vino tinto, jamón serrano, queso y chocolates Ferrero Rocher.',
+      inc: ['Botella de vino tinto', 'Queso Gallo Azul', 'Chocolates Ferrero Rocher', 'Jamón serrano', 'Atún premium', 'Aceitunas'] },
+    { id: 'cristalino', cat: 'cajas', name: 'Cristalino', price: 2200, img: 'cristalino.jpg',
+      kind: 'Caja negra con papel y moño dorado',
+      desc: 'Tequila 1800 Cristalino con frascos de almendras con chocolate, pistaches y arándano, y chocolates Ferrero Rocher, en caja negra con papel y moño dorado.',
+      inc: ['Tequila 1800 Añejo Cristalino 700 ml', 'Frasco de almendras con chocolate', 'Frasco de pistaches', 'Frasco de arándano deshidratado', 'Caja de chocolates Ferrero Rocher', '3 chocolates Ferrero Rocher sueltos'] },
+    { id: 'black-label', cat: 'cajas', name: 'Black Label navideño', price: 2800, img: 'black-label.jpg',
+      kind: 'Caja con relleno',
+      desc: 'Whisky Johnnie Walker Black Label con jamón serrano, quesos, chocolates Ferrero Rocher y botanas gourmet.',
+      inc: ['Whisky Johnnie Walker Black Label', '8 chocolates Ferrero Rocher', 'Jamón serrano', 'Cuña de queso de bola y queso untable Gallo Azul', 'Mermeladas mini, aceitunas y pistaches', 'Jamonilla y atún premium'] }
   ];
 
   /* ---------- Utilidades ---------- */
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const state = { cat: 'todo', occ: 'todas' };
+  const state = { cat: 'todo' };
   const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const fmtDate = (iso) => {
     if (!iso) return '';
@@ -123,25 +84,21 @@
   /* ---------- Catálogo ---------- */
   const grid = $('#grid'), count = $('#count');
   const cardHTML = (p, i) => `
-    <button class="card" type="button" data-id="${p.id}" style="animation-delay:${Math.min(i, 8) * 45}ms" aria-label="Ver ${p.name}">
+    <button class="card" type="button" data-id="${p.id}" style="animation-delay:${i * 45}ms" aria-label="Ver ${p.name}, ${money(p.price)}">
       <span class="card-img">
-        <img src="assets/${p.img}" alt="${p.name}" loading="lazy" ${p.pd ? 'class="pd"' : ''}>
-        ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+        <img src="assets/${p.img}" alt="${p.name}" loading="lazy" width="1000" height="1000">
         <span class="card-quick">Ver detalle</span>
       </span>
+      <span class="card-kind">${p.kind}</span>
       <span class="card-title">${p.name}</span>
-      <span class="card-desc">${p.desc.split('. ')[0].replace(/\.$/, '')}.</span>
-      <span class="card-sizes">${p.sizes.map(s => `<span>${s}</span>`).join('')}</span>
+      <span class="card-desc">${p.desc}</span>
+      <span class="card-price">${money(p.price)}</span>
     </button>`;
 
   function renderCatalog() {
-    const list = PRODUCTS.filter(p =>
-      (state.cat === 'todo' || p.cat === state.cat) &&
-      (state.occ === 'todas' || p.occ.includes(state.occ)));
-    grid.innerHTML = list.length
-      ? list.map(cardHTML).join('')
-      : '<p class="empty">Aún no tenemos algo para esa combinación. Escríbenos y lo armamos contigo.</p>';
-    count.textContent = `${list.length} ${list.length === 1 ? 'opción' : 'opciones'}`;
+    const list = PRODUCTS.filter(p => state.cat === 'todo' || p.cat === state.cat);
+    grid.innerHTML = list.map(cardHTML).join('');
+    count.textContent = `${list.length} ${list.length === 1 ? 'regalo' : 'regalos'}`;
   }
 
   function setCat(cat, scroll) {
@@ -153,89 +110,77 @@
     renderCatalog();
     if (scroll) $('#coleccion').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  function setOcc(occ) {
-    state.occ = occ;
-    $$('#occChips .chip').forEach(c => {
-      const on = c.dataset.occ === occ;
-      c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', String(on));
-    });
-    $('#occQuote').textContent = OCC[occ];
-    renderCatalog();
-  }
 
   $$('#catTabs .tab').forEach(t => t.addEventListener('click', () => setCat(t.dataset.cat)));
-  $$('#occChips .chip').forEach(c => c.addEventListener('click', () => setOcc(c.dataset.occ)));
   $$('[data-filter]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    setOcc('todas'); setCat(a.dataset.filter, true);
+    setCat(a.dataset.filter, true);
   }));
   renderCatalog();
 
   /* ---------- Detalle de producto ---------- */
   const dlg = $('#pdp');
-  let current = null, size = '';
+  let current = null;
   function openProduct(id) {
     current = PRODUCTS.find(p => p.id === id); if (!current) return;
-    size = current.sizes[0];
     $('#pdpImg').src = `assets/${current.img}`; $('#pdpImg').alt = current.name;
-    $('#pdpCat').textContent = CAT_LABEL[current.cat];
+    $('#pdpCat').textContent = `${CAT_LABEL[current.cat]} · ${current.kind}`;
     $('#pdpTitle').textContent = current.name;
+    $('#pdpPrice').textContent = money(current.price);
     $('#pdpDesc').textContent = current.desc;
     $('#pdpInc').innerHTML = current.inc.map(x => `<li>${x}</li>`).join('');
-    $('#pdpSizes').innerHTML = current.sizes.map((s, i) =>
-      `<button type="button" class="size" role="radio" aria-checked="${i === 0}" data-size="${s}">${s}</button>`).join('');
     $('#pdpDate').value = ''; $('#pdpMsg').value = '';
     updatePdpLink();
     dlg.showModal();
   }
   function updatePdpLink() {
     const d = $('#pdpDate').value, m = $('#pdpMsg').value.trim();
-    const lines = [HELLO, '', `Me interesa: ${current.name} (${size}).`];
-    if (d) lines.push(`Fecha: ${fmtDate(d)}.`);
-    if (m) lines.push(`Mensaje para la tarjeta: “${m}”.`);
+    const lines = [HELLO, '', `Quiero pedir: ${current.name} (${money(current.price)}).`];
+    if (d) lines.push(`Fecha de entrega: ${fmtDate(d)}.`);
+    if (m) lines.push(`Dedicatoria: “${m}”.`);
     $('#pdpWa').href = waUrl(lines.join('\n'));
   }
   grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id); });
-  $('#pdpSizes').addEventListener('click', e => {
-    const b = e.target.closest('.size'); if (!b) return;
-    size = b.dataset.size;
-    $$('.size', dlg).forEach(x => x.setAttribute('aria-checked', String(x === b)));
-    updatePdpLink();
-  });
   $('#pdpDate').addEventListener('input', updatePdpLink);
   $('#pdpMsg').addEventListener('input', updatePdpLink);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   $('#pdpCustom').addEventListener('click', () => {
     dlg.close();
-    const baseInput = $(`input[name=base][value="${BASE_OF[current.cat]}"]`);
-    if (baseInput) baseInput.checked = true;
+    const input = $(`input[name=base][value="${current.id}"]`);
+    if (input) input.checked = true;
     if ($('#pdpMsg').value) $('#msg').value = $('#pdpMsg').value;
     if ($('#pdpDate').value) $('#date').value = $('#pdpDate').value;
     updateBuilder();
-    $('#arma').scrollIntoView({ behavior: 'smooth' });
+    $('#pedido').scrollIntoView({ behavior: 'smooth' });
   });
 
-  /* ---------- Arma tu D'MIA ---------- */
+  /* ---------- Pedido ---------- */
   const form = $('#builder'), msg = $('#msg');
-  const DEFAULT_MSG = 'Hoy es un gran día porque existes.';
+  const DEFAULT_MSG = 'Felices fiestas';
+  $('#bases').innerHTML = PRODUCTS.map((p, i) => `
+    <label class="base"><input type="radio" name="base" value="${p.id}" ${i === 0 ? 'checked' : ''}>
+      <span class="base-in"><b>${p.name}</b><small>${p.kind}</small><span class="pr">${money(p.price)}</span></span></label>`).join('');
+
   function updateBuilder() {
     const fd = new FormData(form);
-    const base = fd.get('base');
-    const extras = fd.getAll('extra');
+    const p = PRODUCTS.find(x => x.id === fd.get('base')) || PRODUCTS[0];
+    const invoice = $('#invoice').checked;
     const text = msg.value.trim();
     const date = $('#date').value, zone = $('#zone').value.trim();
+    const total = invoice ? p.price * (1 + IVA) : p.price;
 
     $('#msgCount').textContent = msg.value.length;
     $('#cardMsg').textContent = text || DEFAULT_MSG;
-    $('#sBase').textContent = base;
-    $('#sExtras').textContent = extras.length ? extras.join(', ') : 'Ninguno todavía';
+    $('#sBase').textContent = p.name;
+    $('#sPriceLbl').textContent = invoice ? 'Con factura' : 'Precio';
+    $('#sPrice').textContent = invoice ? `${money(p.price)} + IVA = ${money(total)}` : money(p.price);
     $('#sWhen').textContent = date ? fmtDate(date) + (zone ? ` · ${zone}` : '') : (zone || 'Por confirmar');
 
-    const lines = [HELLO, '', `Base: ${base}`];
-    if (extras.length) lines.push(`Detalles: ${extras.join(', ')}`);
-    if (text) lines.push(`Mensaje: “${text}”`);
-    if (date) lines.push(`Fecha: ${fmtDate(date)}`);
+    const lines = [HELLO, '', `Regalo: ${p.name} (${money(p.price)})`];
+    if (text) lines.push(`Dedicatoria: “${text}”`);
+    if (date) lines.push(`Fecha de entrega: ${fmtDate(date)}`);
     if (zone) lines.push(`Zona: ${zone}`);
+    if (invoice) lines.push(`Requiero factura (+16% IVA): total ${money(total)}`);
     $('#sendBuilder').href = waUrl(lines.join('\n'));
   }
   form.addEventListener('input', updateBuilder);
@@ -259,7 +204,7 @@
     const io = new IntersectionObserver(es => es.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
     }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-    $$('.section-head, .cat, .promise-list li, .process li, .band-grid > *, .corp > *, .review, .faq-wrap > *, .builder > *').forEach(el => {
+    $$('.section-head, .promise-list li, .process li, .band-grid > *, .corp > *, .faq-wrap > *, .builder > *').forEach(el => {
       if (el.getBoundingClientRect().top > innerHeight * .95) { el.classList.add('will-reveal'); io.observe(el); }
     });
   }
