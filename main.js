@@ -35,7 +35,11 @@
     { id: 'black-label', cat: 'cajas', name: 'Black Label navideño', price: 2800, img: 'black-label.jpg',
       kind: 'Caja con relleno',
       desc: 'Whisky Johnnie Walker Black Label con jamón serrano, quesos, chocolates Ferrero Rocher y botanas gourmet.',
-      inc: ['Whisky Johnnie Walker Black Label', '8 chocolates Ferrero Rocher', 'Jamón serrano', 'Cuña de queso de bola y queso untable Gallo Azul', 'Mermeladas mini, aceitunas y pistaches', 'Jamonilla y atún premium'] }
+      inc: ['Whisky Johnnie Walker Black Label', '8 chocolates Ferrero Rocher', 'Jamón serrano', 'Cuña de queso de bola y queso untable Gallo Azul', 'Mermeladas mini, aceitunas y pistaches', 'Jamonilla y atún premium'] },
+    { id: 'osito', cat: 'cajas', name: 'Osito de chocolate', price: 300, img: 'osito.jpg',
+      kind: 'Caja kraft con ventana',
+      desc: 'Osito de chocolate con hojuelas y moño, en caja kraft con ventana y listón.',
+      inc: ['Osito de chocolate con moño', 'Caja kraft con ventana', 'Listón y sello D’MIA Gourmet'] }
   ];
 
   /* ---------- Utilidades ---------- */
